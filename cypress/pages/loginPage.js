@@ -3,8 +3,8 @@ class LoginPage {
     cy.visit("https://practice.expandtesting.com/login");
   }
 
-  enterEmail(email) {
-  cy.get("#username").type(email); 
+  enterUser(user) {
+  cy.get("#username").type(user); 
   }
 
   enterPassword(password) {
@@ -15,8 +15,8 @@ class LoginPage {
     cy.get("#submit-login").click();
   }
 
-  login(email, password) {
-    this.enterEmail(email);
+  login(user, password) {
+    this.enterUser(user);
     this.enterPassword(password);
     this.submit();
   }

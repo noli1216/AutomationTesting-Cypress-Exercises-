@@ -22,6 +22,49 @@ Cypress.Commands.add("addTocart",(productName)=>{
        }
      });
 })
+
+//creat custom command for writing
+
+Cypress.Commands.add("writeExceldata", ({ path, data }) => {
+  return cy.task("writeExcel", { path, data });
+});
+
+//update custom command
+Cypress.Commands.add("updateExcelData", (payload) => {
+  return cy.task("updateExcelCells", payload);
+});
+
+Cypress.Commands.add("readExcelSheet",(filePath)=>{
+  return cy.readFile(filePath,)
+});
+
+//update custom command 3
+Cypress.Commands.add("updateExcelCell", (payload) => {
+  return cy.task("updateExcelCell", payload);
+});
+
+//Define custom command for pattern
+
+Cypress.Commands.add("readExcelData", (path) => cy.task("readExcel", path));
+Cypress.Commands.add("writeExcelData", ({ path, data }) =>
+  cy.task("writeExcel", { path, data })
+);
+
+//Define custom command for loading at excel
+
+Cypress.Commands.add("loadMultiSheetData",({path,sheets})=>{
+  cy.task("loadMultiSheet",{path,sheets});
+})
+
+
+
+
+
+
+
+
+
+
 //
 //
 // -- This is a child command --
